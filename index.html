@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craft label sample</title>
+<meta name="claude:search" content="A phone-friendly sample page that opens when a shopper scans the QR code on a garment's unified craft label. It shows a fictional wool overshirt's materials, makers, origin route, hours of handwork, price breakdown, care and verification, styled like a printed woven hang tag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, honest, like a well-made garment label
+   IDEA: the page behaves like an unfolded woven hang tag with a printed passport inside
+   PICTURE: a drawn tag card with stitched border, garment name and a craft score meter
+   COLOUR and TYPE: undyed wool #efe7da, indigo thread #1f2f57, madder red #b5452f accent; Fraunces + Inter
+   LAYOUT: single phone column; tag hero, then sections as tag panels */
+:root{color-scheme:light dark;--bg:light-dark(#efe7da,#141a2b);--card:light-dark(#fbf7f0,#1d2540);--ink:light-dark(#1b2440,#ece6da);--soft:light-dark(#5b6178,#a9aec2);--ind:light-dark(#1f2f57,#9fb2e8);--red:light-dark(#b5452f,#e98a72);--line:light-dark(#d9cfbf,#2f3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:0 0 14px}
+.tag{position:relative;background:var(--ind);color:#f4efe6;border-radius:18px;padding:30px 24px 24px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.tag::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(244,239,230,.45);border-radius:12px;pointer-events:none}
+.hole{position:absolute;top:14px;right:22px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.brand{font-size:13px;opacity:.8;margin:0}
+h1{font:650 clamp(30px,8vw,40px)/1.05 Fraunces,Georgia,serif;margin:6px 0 4px;text-wrap:balance}
+.sub{margin:0 0 18px;opacity:.85}
+.score{display:flex;align-items:flex-end;gap:14px;border-top:1px solid rgba(244,239,230,.25);padding-top:16px}
+.big{font:650 52px/1 Fraunces,Georgia,serif}
+.score p{margin:0;font-size:14px;opacity:.9}
+.meter{height:8px;border-radius:9px;background:rgba(244,239,230,.2);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#f0b8a6;border-radius:9px;transition:width 1.2s ease}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.facts div{background:rgba(244,239,230,.1);border-radius:10px;padding:10px 8px;text-align:center}
+.facts b{display:block;font:600 20px/1.1 Fraunces,Georgia,serif;white-space:nowrap}
+.facts span{font-size:12.5px;opacity:.85}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+nav a{flex:none;font-size:14px;color:var(--ind);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--card)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+h2{font:600 22px/1.15 Fraunces,Georgia,serif;margin:0 0 12px;color:var(--ind)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:last-child{text-align:right;color:var(--soft)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--ind)}
+.bar.hot div i{background:var(--red)}
+.bar b{text-align:right;font-weight:600;white-space:nowrap}
+ol.route{list-style:none;margin:0;padding:0}
+ol.route li{position:relative;padding:0 0 16px 28px}
+ol.route li::before{content:"";position:absolute;left:5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2.5px solid var(--red)}
+ol.route li::after{content:"";position:absolute;left:10.5px;top:20px;bottom:0;border-left:2px dashed var(--line)}
+ol.route li:last-child::after{display:none}
+ol.route b{display:block}
+ol.route span{font-size:14px;color:var(--soft)}
+.maker{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.maker:last-child{border-bottom:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ind);font:600 16px Fraunces,Georgia,serif}
+.maker p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.care div{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.care svg{width:28px;height:28px;display:block;margin-bottom:6px;stroke:var(--ind);fill:none;stroke-width:1.8}
+.ok{display:flex;gap:10px;align-items:center;padding:8px 0}
+.ok svg{flex:none;width:22px;height:22px}
+.vs{font-size:14px;color:var(--soft);margin:12px 0 0}
+footer{text-align:center;font-size:13px;color:var(--soft);margin-top:24px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="note">Class demo · fictional brand and product, sample data</p>
+
+<div class="tag">
+  <span class="hole"></span>
+  <p class="brand">Halden &amp; Row · Unified Craft Label</p>
+  <h1>Merino Field Overshirt</h1>
+  <p class="sub">Style HR-0412 · Size M · Batch 24-117</p>
+  <div class="score">
+    <div class="big">82</div>
+    <div style="flex:1"><p>Craft transparency score out of 100. Every claim below links to a record checked by a third party.</p><div class="meter"><i id="m"></i></div></div>
+  </div>
+  <div class="facts">
+    <div><b>6.5 h</b><span>handwork</span></div>
+    <div><b>4</b><span>countries</span></div>
+    <div><b>31%</b><span>to makers</span></div>
+  </div>
+</div>
+
+<nav aria-label="Sections">
+  <a href="#materials">Materials</a><a href="#makers">Makers</a><a href="#route">Route</a><a href="#price">Price</a><a href="#care">Care</a><a href="#verified">Verified</a>
+</nav>
+
+<section id="materials">
+  <h2>What it's made of</h2>
+  <div class="bar"><span>Merino wool</span><div><i style="width:88%"></i></div><b>88%</b></div>
+  <div class="bar"><span>Recycled nylon</span><div><i style="width:10%"></i></div><b>10%</b></div>
+  <div class="bar"><span>Elastane</span><div><i style="width:2%"></i></div><b>2%</b></div>
+  <div class="row" style="margin-top:8px"><span>Fibre</span><span>Mulesing-free, 18.5 micron</span></div>
+  <div class="row"><span>Dye</span><span>Low-impact reactive, closed-loop water</span></div>
+  <div class="row"><span>Buttons</span><span>Corozo nut, 6 pcs</span></div>
+  <div class="row"><span>Lining</span><span>Organic cotton twill</span></div>
+</section>
+
+<section id="makers">
+  <h2>Who made it</h2>
+  <div class="maker"><div class="av">S</div><div><b>Spinning and weaving</b><p>Family mill, 3rd generation, 42 workers. Paid 1.4× regional living wage.</p></div></div>
+  <div class="maker"><div class="av">P</div><div><b>Pattern and cutting</b><p>2 pattern cutters, 1.5 hours on this style's grading and lay plan.</p></div></div>
+  <div class="maker"><div class="av">T</div><div><b>Sewing and finishing</b><p>Team of 6 tailors, 4.5 hours per shirt including hand-set collar and felled seams.</p></div></div>
+  <div class="maker"><div class="av">Q</div><div><b>Final check</b><p>0.5 hours. Seams, button strength and measurements checked by hand.</p></div></div>
+</section>
+
+<section id="route">
+  <h2>Where it travelled</h2>
+  <ol class="route">
+    <li><b>Wool grown</b><span>Canterbury, New Zealand · March</span></li>
+    <li><b>Spun and woven</b><span>Biella, Italy · May</span></li>
+    <li><b>Cut and sewn</b><span>Porto, Portugal · August</span></li>
+    <li><b>Shipped to store</b><span>New York, USA · sea freight · October</span></li>
+  </ol>
+  <p class="vs">Estimated footprint: 9.8 kg CO₂e, about 30% below a typical wool overshirt.</p>
+</section>
+
+<section id="price">
+  <h2>Where your $198 goes</h2>
+  <div class="bar hot"><span>Makers' wages</span><div><i style="width:31%"></i></div><b>$61</b></div>
+  <div class="bar"><span>Materials</span><div><i style="width:24%"></i></div><b>$48</b></div>
+  <div class="bar"><span>Transport, duty</span><div><i style="width:9%"></i></div><b>$18</b></div>
+  <div class="bar"><span>Brand and design</span><div><i style="width:14%"></i></div><b>$28</b></div>
+  <div class="bar"><span>Marketing</span><div><i style="width:6%"></i></div><b>$12</b></div>
+  <div class="bar"><span>Store margin</span><div><i style="width:16%"></i></div><b>$31</b></div>
+  <p class="vs">Compare: on a typical celebrity-led label, marketing and endorsement can take a larger share than makers' wages.</p>
+</section>
+
+<section id="care">
+  <h2>How to make it last</h2>
+  <div class="care">
+    <div><svg viewBox="0 0 28 28"><path d="M3 9h22l-3 14H6z"/><path d="M8 14c2 2 4-2 6 0s4-2 6 0"/></svg>Hand wash cold, 30°C max</div>
+    <div><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M8 14h12"/></svg>Dry flat in shade</div>
+    <div><svg viewBox="0 0 28 28"><path d="M5 20h18l-2-8H9c-2 0-4 3-4 8z"/><circle cx="14" cy="16" r="1"/></svg>Iron low with cloth</div>
+    <div><svg viewBox="0 0 28 28"><path d="M6 22l16-16M10 6h12v12"/></svg>Free repairs for 5 years</div>
+  </div>
+  <p class="vs">Expected life: 8+ years with this care. Return it at end of life for fibre recycling.</p>
+</section>
+
+<section id="verified">
+  <h2>Who checked this</h2>
+  <div class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7d4f"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span>Fibre origin, independent wool audit, 2026</span></div>
+  <div class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f7d4f"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span>Wages and hours, factory social audit, 2026</span></div>
+  <div class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c9a23a"/><path d="M12 6v7M12 16.5v1" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span>Carbon estimate, self-reported, review pending</span></div>
+  <p class="vs">Label format follows one shared standard, so every brand's tag reads the same way, like a Nutrition Facts panel for clothes.</p>
+</section>
+
+<footer>Halden &amp; Row is a fictional brand made for a class presentation. All figures are illustrative.</footer>
+</main>
+<script>
+{const m=document.getElementById('m');requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.width='82%'}));}
+</script>
+</body>
+</html>
